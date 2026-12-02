@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/data";
-import StrokeText from "./StrokeText";
+import { HeroHeadline } from "./hero-headline";
 import { TapeMeasure } from "./tape-measure";
 
 const telHref = `tel:+1${business.phone.replace(/\D/g, "")}`;
-
-const HEADLINE = ["Clothes that", "finally fit."];
 
 /**
  * Yellow hero that sits underneath the transparent sticky header (hence the
@@ -18,29 +16,7 @@ export function Hero() {
     <section className="bg-pattern relative -mt-16 pt-16 md:-mt-20 md:pt-20">
       <div className="container relative grid items-center gap-10 pb-20 pt-10 md:pb-28 md:pt-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h1 className="text-ink">
-            <span className="sr-only">Clothes that finally fit.</span>
-            {/* Each line is drawn as an outline, then filled. Scales with the column. */}
-            {/* Negative margins offset the component's built-in padding around each line. */}
-            <span aria-hidden="true" className="-ml-[1.7%] block max-w-[36rem] [&_svg]:mx-0">
-              {HEADLINE.map((line, index) => (
-                <StrokeText
-                  key={line}
-                  text={line}
-                  className={index > 0 ? "-mt-[4%]" : undefined}
-                  fontSize={96}
-                  fontWeight={800}
-                  letterSpacing={-4}
-                  strokeColor="#17262c"
-                  strokeWidth={2}
-                  fillColor="#17262c"
-                  drawDuration={1.4}
-                  stagger={0.04}
-                  fillDelay={0.1}
-                />
-              ))}
-            </span>
-          </h1>
+          <HeroHeadline />
 
           {/* Running stitch, drawn left to right after the headline lands. */}
           <svg
