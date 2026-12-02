@@ -1,75 +1,27 @@
-import { Box, Flex, Spacer, useMediaQuery } from "@chakra-ui/react";
-import React from "react";
 import Image from "next/image";
-import { HamburgerIcon } from "@chakra-ui/icons";
-import { AppMenu } from "./menu";
-import { useScrollY } from "@/hooks/useScrollY";
-import { useMenuHeaderStore } from "@/store/useMenuHeaderStore";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-export const Logo = ({
-  height = 20,
-  showMenu = true,
-}: {
-  height?: number;
-  showMenu?: boolean;
-}) => {
-  const { scrollY } = useScrollY();
-  const [isLarge] = useMediaQuery("(min-width: 768px)");
-  const { toggleMenu } = useMenuHeaderStore();
-
-  if (scrollY > 0) {
-    return (
-      <Flex padding={2} alignItems={"center"}>
-        <Link href="/">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            style={{
-              objectFit: "contain",
-            }}
-            height={200}
-            width={200}
-          />
-        </Link>
-
-        {showMenu && (
-          <>
-            <Spacer />
-            <HamburgerIcon
-              width={8}
-              height={8}
-              onClick={toggleMenu}
-              cursor={"pointer"}
-            />
-          </>
-        )}
-      </Flex>
-    );
-  }
-
+/** Wordmark logo linking home. Size it with a width class, e.g. `w-[180px]`. */
+export function LogoMark({ className, priority }: { className?: string; priority?: boolean }) {
   return (
-    <>
-      <Box
-        height={height}
-        position={"relative"}
-        className="animate__animated animate__fadeInDown"
-        marginTop={10}
-        marginBottom={10}
-      >
-        <Link href="/">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            fill
-            priority
-            style={{
-              objectFit: "contain",
-            }}
-          />
-        </Link>
-      </Box>
-      {isLarge && showMenu && <AppMenu />}
-    </>
+    <Link
+      href="/"
+      aria-label="VRW Alteration home"
+      className={cn(
+        "block shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4",
+        className
+      )}
+    >
+      <Image
+        src="/logo.png"
+        alt="VRW Alteration"
+        width={1944}
+        height={437}
+        priority={priority}
+        sizes="200px"
+        className="h-auto w-full"
+      />
+    </Link>
   );
-};
+}

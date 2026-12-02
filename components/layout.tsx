@@ -1,16 +1,26 @@
-import { Grid } from "@chakra-ui/layout";
-import React, { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export const Layout = ({ children }: { children: ReactNode }) => {
+/** Full-height page shell. */
+export function Layout({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("flex min-h-screen flex-col", className)}>{children}</div>;
+}
+
+/** Full-bleed page section with a centered content container. */
+export function PageContainer({
+  children,
+  className,
+  innerClassName,
+  id,
+}: {
+  children: ReactNode;
+  className?: string;
+  innerClassName?: string;
+  id?: string;
+}) {
   return (
-    <Grid
-      templateColumns="repeat(4, 1fr)"
-      className="bg-pattern"
-      // id="container"
-      minHeight={"100vh"}
-      maxHeight={"max-content"}
-    >
-      {children}
-    </Grid>
+    <section id={id} className={cn("scroll-mt-16 py-20 md:scroll-mt-20 md:py-28", className)}>
+      <div className={cn("container", innerClassName)}>{children}</div>
+    </section>
   );
-};
+}
