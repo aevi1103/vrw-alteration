@@ -1,16 +1,7 @@
 {
   "compilerOptions": {
-<<<<<<< HEAD
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-=======
     "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
->>>>>>> 8a12a9ecbdf4fe2d9b9e1e52fa90a84cecae593b
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
