@@ -1,18 +1,17 @@
-import useWindowScroll from "beautiful-react-hooks/useWindowScroll";
-import { useState } from "react";
+"use client";
 
+import { useEffect, useState } from "react";
+
+/** Current vertical window scroll offset. */
 export const useScrollY = () => {
   const [scrollY, setScrollY] = useState(0);
-  const onWindowScroll = useWindowScroll();
-  onWindowScroll((event) => {
-    if (typeof window !== "undefined") {
-      const scroll = window.scrollY;
-      setScrollY(scroll);
-      localStorage.setItem("scrollY", scroll.toString());
-    }
-  });
 
-  return {
-    scrollY,
-  };
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return { scrollY };
 };

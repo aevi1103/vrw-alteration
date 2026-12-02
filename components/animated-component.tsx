@@ -1,54 +1,63 @@
-import React, { useState, useEffect, ReactNode } from "react";
-import "animate.css/animate.min.css";
+"use client";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+
+const ANIMATIONS = {
+  "fade-in-left": "animate-in fade-in slide-in-from-left-8 duration-700",
+  "fade-in-right": "animate-in fade-in slide-in-from-right-8 duration-700",
+  "fade-in-up": "animate-in fade-in slide-in-from-bottom-8 duration-700",
+} as const;
 
 interface AnimatedComponentProps {
   children: ReactNode;
-  animatedName: string; // Define the animatedName prop
+  animation?: keyof typeof ANIMATIONS;
+  /** Delay in ms, for staggering siblings. */
+  delay?: number;
+  className?: string;
 }
 
-export const AnimatedComponent: React.FC<AnimatedComponentProps> = ({
+/**
+ * Plays an entrance animation the first time the element scrolls into view.
+ * Content stays visible for users who prefer reduced motion.
+ */
+export function AnimatedComponent({
   children,
-  animatedName,
-}) => {
-  const [isVisible, setIsVisible] = useState<boolean>(false);
+  animation = "fade-in-up",
+  delay = 0,
+  className,
+}: AnimatedComponentProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const target = ref.current;
+    if (!target) return;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
       },
-      {
-        threshold: 0.1, // Adjust the threshold as needed
-      }
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
     );
 
-    const target = document.querySelector(".animate-me"); // Replace with a valid selector for your component
-
-    if (target) {
-      observer.observe(target);
-    }
-
-    return () => {
-      if (target) {
-        observer.unobserve(target);
-      }
-    };
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div
-      className={`animate__animated ${
-        isVisible ? `animate__${animatedName}` : ""
-      } animate-me`}
+      ref={ref}
+      className={cn(
+        isVisible ? cn(ANIMATIONS[animation], "fill-mode-both ease-out") : "motion-safe:opacity-0",
+        className
+      )}
+      style={isVisible && delay ? { animationDelay: `${delay}ms` } : undefined}
     >
       {children}
     </div>
   );
-};
-
-export default AnimatedComponent;
+}
