@@ -19,7 +19,6 @@ pnpm is the package manager (`pnpm-lock.yaml`); `package-lock.json` is stale. Th
 
 - `app/layout.tsx` — root layout: Bricolage Grotesque via `@fontsource-variable`, `globals.css`, `metadata`/`viewport`, Vercel `Analytics`.
 - `app/page.tsx` — home page composing `Header`, `Hero` (with `TapeMeasure`), `Services`, `About`, `ContactForm`, `Footer`. Fully static.
-- `app/privacy-policy/page.tsx` — static page.
 - There are no API routes, Server Actions or environment variables. The contact section (`components/contact.tsx`) uses a `mailto:` link that opens the visitor's email app.
 
 ### Server vs client components
