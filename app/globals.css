@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand */
+    --brand-yellow: 46 100% 55%; /* #ffcb18 */
+    --brand-teal: 197 30% 37%; /* #426b7b */
+    --brand-deep: 196 37% 19%; /* #1f3a44 */
+    --ink: 196 31% 13%; /* #17262c */
+    --chalk: 47 100% 92%; /* #fff6d6 */
+
+    --background: 0 0% 100%;
+    --foreground: var(--ink);
+    --card: 0 0% 100%;
+    --card-foreground: var(--ink);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--ink);
+    --primary: var(--brand-teal);
+    --primary-foreground: 0 0% 100%;
+    --secondary: 47 100% 96%;
+    --secondary-foreground: var(--ink);
+    --muted: 47 60% 96%;
+    --muted-foreground: 196 12% 38%;
+    --accent: 46 100% 92%;
+    --accent-foreground: var(--ink);
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 36%;
+    --success-foreground: 0 0% 100%;
+    --border: 196 20% 88%;
+    --input: 196 20% 82%;
+    --ring: var(--brand-teal);
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: hsl(var(--brand-yellow));
+    color: hsl(var(--ink));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore lint/complexity/noImportantStyles: must beat per-element animation utilities */
+      animation-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: must beat per-element animation utilities */
+      animation-delay: 0ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: must beat per-element transition utilities */
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Large section heading shared across the home page. */
+  .section-title {
+    @apply text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] md:text-5xl;
+  }
+
+  /*
+   * Tape measure: tick marks are layered gradients, one layer per fraction of
+   * an inch (1, 1/2, 1/4, 1/8), each repeated at its own interval.
+   */
+  .tape {
+    --inch: 48px;
+    background-color: #fff;
+    background-image:
+      linear-gradient(to right, hsl(var(--ink)) 2px, transparent 2px),
+      linear-gradient(to right, hsl(var(--ink)) 1.5px, transparent 1.5px),
+      linear-gradient(to right, hsl(var(--ink) / 0.75) 1px, transparent 1px),
+      linear-gradient(to right, hsl(var(--ink) / 0.5) 1px, transparent 1px);
+    background-size:
+      var(--inch) 52%,
+      calc(var(--inch) / 2) 36%,
+      calc(var(--inch) / 4) 24%,
+      calc(var(--inch) / 8) 14%;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+  }
+}
+
+@layer utilities {
+  .bg-pattern {
+    background-color: hsl(var(--brand-yellow));
+    background-image: radial-gradient(hsl(var(--ink) / 0.35) 0.75px, transparent 0.75px);
+    background-size: 18px 18px;
+  }
+}

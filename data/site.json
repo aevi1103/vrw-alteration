@@ -1,0 +1,192 @@
+{
+  "business": {
+    "name": "VRW Alteration",
+    "description": "Clothing alterations in South Bend, IN",
+    "email": "vrwalteration@gmail.com",
+    "emailHref": "mailto:aebbradgie@gmail.com",
+    "phone": "574-329-1315",
+    "location": "South Bend, IN"
+  },
+  "about": {
+    "title": "About VRW Alteration",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "text": "VRW Alteration is a clothing alteration and repair studio in South Bend, Indiana. We work on everyday wear and special-occasion pieces alike, from jeans that need hemming to a wedding gown that needs a bustle."
+      },
+      {
+        "heading": "What we do",
+        "text": "Hems, tapering, sleeves and waistlines. Zippers, seams, buttons and patches. Bridal, formal and tuxedo fittings, leather and delicate fabrics, and vintage restoration. We also make custom shirts, skirts, trousers, dresses and suits."
+      },
+      {
+        "heading": "How it works",
+        "text": "Bring your garment in for a fitting so we can see how it sits on you and agree on what to change. The fitting fee counts toward the work. Need it back quickly? Same-day and 24 to 48 hour turnaround are available for an extra charge."
+      }
+    ]
+  },
+  "services": [
+    {
+      "category": "Basic Alterations",
+      "items": [
+        {
+          "service": "Hemming Pants/Jeans",
+          "price": 15
+        },
+        {
+          "service": "Shortening Sleeves",
+          "price": 20
+        },
+        {
+          "service": "Taking in/Letting out Waist",
+          "price": 25
+        },
+        {
+          "service": "Shortening Skirt/Dress",
+          "price": 20
+        }
+      ]
+    },
+    {
+      "category": "Complex Alterations",
+      "items": [
+        {
+          "service": "Tapering Pants/Leggings",
+          "price": 30
+        },
+        {
+          "service": "Reshaping Jacket Shoulders",
+          "price": 40
+        },
+        {
+          "service": "Reattaching Zipper",
+          "price": 25
+        },
+        {
+          "service": "Adjusting Suit Jacket Sleeves",
+          "price": 35
+        }
+      ]
+    },
+    {
+      "category": "Formal Attire",
+      "items": [
+        {
+          "service": "Hemming Evening Gown",
+          "price": 40
+        },
+        {
+          "service": "Adding/Removing Dress Straps",
+          "price": 25
+        },
+        {
+          "service": "Bustle for Wedding Dress",
+          "price": 50
+        },
+        {
+          "service": "Tuxedo Adjustments",
+          "price": 30
+        }
+      ]
+    },
+    {
+      "category": "Repairs",
+      "items": [
+        {
+          "service": "Patching Holes/Tears",
+          "price": 10
+        },
+        {
+          "service": "Replacing Buttons/Snaps",
+          "price": 5
+        },
+        {
+          "service": "Fixing Seams",
+          "price": 15
+        }
+      ]
+    },
+    {
+      "category": "Custom Clothing",
+      "items": [
+        {
+          "service": "Custom Shirt/Blouse",
+          "price": 60
+        },
+        {
+          "service": "Custom Skirt/Trousers",
+          "price": 70
+        },
+        {
+          "service": "Custom Dress",
+          "price": 100
+        },
+        {
+          "service": "Custom Suit",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "category": "Bridal Services",
+      "items": [
+        {
+          "service": "Bridal Gown Alterations",
+          "price": 50
+        },
+        {
+          "service": "Veil Customization",
+          "price": 30
+        },
+        {
+          "service": "Bridesmaid Dress Alterations",
+          "price": 25
+        }
+      ]
+    },
+    {
+      "category": "Special Services",
+      "items": [
+        {
+          "service": "Leather Garment Alterations",
+          "price": 40
+        },
+        {
+          "service": "Tailoring for Delicate Fabrics",
+          "price": 30
+        },
+        {
+          "service": "Vintage Clothing Restoration",
+          "price": 20
+        }
+      ]
+    },
+    {
+      "category": "Express Services (Additional Charges)",
+      "items": [
+        {
+          "service": "Same-Day Alterations",
+          "price": 0.5,
+          "priceLabel": "+50%"
+        },
+        {
+          "service": "24 to 48 Hour Turnaround",
+          "price": 0.25,
+          "priceLabel": "+25%"
+        }
+      ]
+    },
+    {
+      "category": "Consultation Fees",
+      "items": [
+        {
+          "service": "Fitting Consultation (redeemable)",
+          "price": 20
+        },
+        {
+          "service": "Custom Clothing Design Consultation",
+          "price": 30
+        }
+      ]
+    }
+  ]
+}
