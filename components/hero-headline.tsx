@@ -24,21 +24,46 @@ const svgTextStyle: CSSProperties = {
   fontSynthesis: "none",
 };
 
+/** iPhone, iPod, and iPad (iPadOS reports itself as a Mac with touch). */
+const isIOS = () =>
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 /**
  * Hero headline drawn with StrokeText. StrokeText stretches its SVG to the
  * container and measures itself once, so we pick one font size from the
  * viewport and only mount it once that size is known (remounting if it changes).
+ *
+ * iOS renders StrokeText's SVG text smeared and overlapping, so iOS devices get
+ * the plain, unanimated headline instead.
  */
 export function HeroHeadline() {
   const [fontSize, setFontSize] = useState<number | null>(null);
+  const [plain, setPlain] = useState(false);
 
-  // Layout effect so the headline is sized before the first paint.
+  // Layout effect so the headline is chosen and sized before the first paint.
   useLayoutEffect(() => {
+    if (isIOS()) {
+      setPlain(true);
+      return undefined;
+    }
     const update = () => setFontSize(sizeFor(window.innerWidth));
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
+
+  if (plain) {
+    return (
+      <h1 className="text-[clamp(46px,9vw,96px)] font-extrabold leading-[0.95] tracking-[-0.03em] text-ink">
+        {LINES.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </h1>
+    );
+  }
 
   return (
     <h1 className="text-ink">
